@@ -5,7 +5,7 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
 
 --- a/include/image.mk
 +++ b/include/image.mk
-@@ -436,6 +436,7 @@
+@@ -444,6 +444,7 @@
    DEVICE_ALT5_MODEL :=
    DEVICE_ALT5_VARIANT :=
    DEVICE_PACKAGES :=
@@ -13,7 +13,7 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
    FEED_DEVICE_PACKAGES :=
    DEVICE_DESCRIPTION = Build firmware images for $$(DEVICE_TITLE)
  endef
-@@ -589,11 +590,12 @@
+@@ -602,11 +603,12 @@
        _PROFILE_SET :=
      endif
    endif
@@ -28,7 +28,7 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
      ROOTFS_ID/$(1) := $$(if $$(_PROFILE_SET),$$(call mkfs_packages_id,$$(_PACKAGES)))
      PACKAGES_$$(ROOTFS_ID/$(1)) := $$(_PACKAGES)
    endif
-@@ -752,10 +754,10 @@
+@@ -766,10 +768,10 @@
  	$(KDIR)/root.$(1)$$(strip \
  		$$(if $$(FS_OPTIONS/$(1)),+fs=$$(call param_mangle,$$(FS_OPTIONS/$(1)))) \
  	)$$(strip \
@@ -59,7 +59,7 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
  endef
 --- a/target/linux/rockchip/image/armv8.mk
 +++ b/target/linux/rockchip/image/armv8.mk
-@@ -103,6 +103,9 @@
+@@ -99,6 +99,9 @@
  endef
  TARGET_DEVICES += ariaboard_photonicat2
  
@@ -69,7 +69,7 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
  define Device/armsom_sige3
    $(Device/rk3568)
    DEVICE_VENDOR := ArmSoM
-@@ -110,6 +113,7 @@
+@@ -106,6 +109,7 @@
    DEVICE_DTS := rk3568-armsom-sige3
    DEVICE_PACKAGES := kmod-brcmfmac kmod-r8125 wpad-openssl \
  	brcmfmac-firmware-43752-sdio brcmfmac-nvram-43752-sdio
@@ -77,15 +77,15 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
  endef
  TARGET_DEVICES += armsom_sige3
  
-@@ -122,6 +126,7 @@
+@@ -118,6 +122,7 @@
    DEVICE_DTS := rk3588-armsom-sige7
-   DEVICE_PACKAGES += kmod-brcmfmac kmod-r8125 wpad-openssl \
+   DEVICE_PACKAGES := kmod-brcmfmac kmod-r8125 wpad-openssl \
  	brcmfmac-firmware-43752-pcie brcmfmac-nvram-43752-pcie
 +  DEVICE_ROOTFS_PACKAGES += $(ROCKCHIP_HDMI_I2S_TDM_PACKAGES) kmod-drm-panthor kmod-video-rockchip-vdec
  endef
  TARGET_DEVICES += armsom_sige7
  
-@@ -173,6 +178,7 @@
+@@ -169,6 +174,7 @@
    DEVICE_PACKAGES := kmod-brcmfmac wpad-openssl \
  	brcmfmac-firmware-4356-sdio brcmfmac-nvram-4356-sdio \
  	kmod-button-hotplug kmod-input-adc-keys
@@ -93,15 +93,15 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
  endef
  TARGET_DEVICES += friendlyarm_nanopc-t4
  
-@@ -181,6 +187,7 @@
+@@ -177,6 +183,7 @@
    DEVICE_VENDOR := FriendlyARM
    DEVICE_MODEL := NanoPC T6
-   DEVICE_PACKAGES += kmod-button-hotplug kmod-input-adc-keys kmod-r8125
+   DEVICE_PACKAGES := kmod-button-hotplug kmod-input-adc-keys kmod-r8125
 +  DEVICE_ROOTFS_PACKAGES += $(ROCKCHIP_HDMI_I2S_TDM_PACKAGES) kmod-drm-panthor kmod-video-rockchip-vdec
  endef
  TARGET_DEVICES += friendlyarm_nanopc-t6
  
-@@ -229,6 +236,7 @@
+@@ -234,6 +241,7 @@
    DEVICE_VENDOR := FriendlyARM
    DEVICE_MODEL := NanoPi R3S
    DEVICE_PACKAGES := kmod-r8169
@@ -109,7 +109,7 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
  endef
  TARGET_DEVICES += friendlyarm_nanopi-r3s
  
-@@ -262,6 +270,7 @@
+@@ -267,6 +275,7 @@
    DEVICE_VENDOR := FriendlyARM
    DEVICE_MODEL := NanoPi R5C
    DEVICE_PACKAGES := kmod-button-hotplug kmod-input-adc-keys kmod-r8125 kmod-rtw88-8822ce rtl8822ce-firmware wpad-openssl
@@ -117,7 +117,7 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
  endef
  TARGET_DEVICES += friendlyarm_nanopi-r5c
  
-@@ -270,6 +279,7 @@
+@@ -275,6 +284,7 @@
    DEVICE_VENDOR := FriendlyARM
    DEVICE_MODEL := NanoPi R5S
    DEVICE_PACKAGES := kmod-button-hotplug kmod-input-adc-keys kmod-r8125
@@ -125,33 +125,33 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
  endef
  TARGET_DEVICES += friendlyarm_nanopi-r5s
  
-@@ -278,6 +288,7 @@
+@@ -283,6 +293,7 @@
    DEVICE_VENDOR := FriendlyARM
    DEVICE_MODEL := NanoPi R6C
-   DEVICE_PACKAGES += kmod-button-hotplug kmod-input-adc-keys kmod-r8125
+   DEVICE_PACKAGES := kmod-button-hotplug kmod-input-adc-keys kmod-r8125
 +  DEVICE_ROOTFS_PACKAGES += kmod-drm-panthor kmod-video-rockchip-vdec kmod-drm-rocket
  endef
  TARGET_DEVICES += friendlyarm_nanopi-r6c
  
-@@ -286,6 +297,7 @@
+@@ -291,6 +302,7 @@
    DEVICE_VENDOR := FriendlyARM
    DEVICE_MODEL := NanoPi R6S
-   DEVICE_PACKAGES += kmod-button-hotplug kmod-input-adc-keys kmod-r8125
+   DEVICE_PACKAGES := kmod-button-hotplug kmod-input-adc-keys kmod-r8125
 +  DEVICE_ROOTFS_PACKAGES += kmod-drm-panthor kmod-video-rockchip-vdec kmod-drm-rocket
  endef
  TARGET_DEVICES += friendlyarm_nanopi-r6s
  
-@@ -299,6 +311,9 @@
+@@ -304,6 +316,9 @@
    KERNEL_DEPENDS += $$(KDIR)/image-rk3576-nanopi-r76s.dtb
    BOOT_SCRIPT := nanopi-r76s
    IMAGE/sysupgrade.img.gz = boot-nanopi-r76s | boot-script $$(BOOT_SCRIPT) | $$(BOOT_FLOW) | gzip | append-metadata
 +  DEVICE_ROOTFS_PACKAGES := kmod-r8125 kmod-rtl8822cs -kmod-r8169 -kmod-rtw88-8822cs \
 +	kmod-hci-uart rtl8822cs-firmware $(ROCKCHIP_HDMI_PACKAGES) kmod-sound-soc-rockchip-sai \
 +	kmod-drm-panfrost kmod-video-rockchip-vdec kmod-drm-rocket kmod-tcp-brutal
-   DEVICE_PACKAGES += kmod-button-hotplug kmod-input-adc-keys kmod-r8125 kmod-rtw88-8822cs wpad-openssl
+   DEVICE_PACKAGES := kmod-button-hotplug kmod-input-adc-keys kmod-r8125 kmod-rtw88-8822cs wpad-openssl
  endef
  TARGET_DEVICES += friendlyarm_nanopi-r76s
-@@ -345,6 +360,7 @@
+@@ -350,6 +365,7 @@
    DEVICE_VENDOR := Lunzn
    DEVICE_MODEL := FastRhino R66S
    DEVICE_PACKAGES := kmod-r8125
@@ -159,7 +159,7 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
  endef
  TARGET_DEVICES += lunzn_fastrhino-r66s
  
-@@ -354,6 +370,7 @@
+@@ -359,6 +375,7 @@
    DEVICE_VENDOR := Lunzn
    DEVICE_MODEL := FastRhino R68S
    DEVICE_PACKAGES := kmod-r8125
@@ -167,23 +167,23 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
  endef
  TARGET_DEVICES += lunzn_fastrhino-r68s
  
-@@ -521,6 +538,7 @@
+@@ -526,6 +543,7 @@
    DEVICE_MODEL := ROCK 5A
    UBOOT_DEVICE_NAME := rock5a-rk3588s
-   DEVICE_PACKAGES += blkdiscard block-mount kmod-ata-ahci kmod-hwmon-pwmfan kmod-nvme kmod-r8125 kmod-rtw89-8852be wpad-openssl
+   DEVICE_PACKAGES := blkdiscard block-mount kmod-ata-ahci kmod-hwmon-pwmfan kmod-nvme kmod-r8125 kmod-rtw89-8852be wpad-openssl
 +  DEVICE_ROOTFS_PACKAGES += kmod-drm-rockchip kmod-drm-panthor kmod-video-rockchip-vdec
  endef
  TARGET_DEVICES += radxa_rock-5a
  
-@@ -530,6 +548,7 @@
+@@ -535,6 +553,7 @@
    DEVICE_MODEL := ROCK 5B
    UBOOT_DEVICE_NAME := rock5b-rk3588
-   DEVICE_PACKAGES += blkdiscard block-mount kmod-hwmon-pwmfan kmod-nvme kmod-r8125 kmod-rtw89-8852be wpad-openssl
+   DEVICE_PACKAGES := blkdiscard block-mount kmod-hwmon-pwmfan kmod-nvme kmod-r8125 kmod-rtw89-8852be wpad-openssl
 +  DEVICE_ROOTFS_PACKAGES += $(ROCKCHIP_HDMI_I2S_TDM_PACKAGES) kmod-drm-panthor kmod-video-rockchip-vdec kmod-drm-rocket
  endef
  TARGET_DEVICES += radxa_rock-5b
  
-@@ -643,6 +662,7 @@
+@@ -648,6 +667,7 @@
    $(Device/rk3588s)
    DEVICE_VENDOR := Xunlong
    DEVICE_MODEL := Orange Pi 5
@@ -191,10 +191,10 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
  endef
  TARGET_DEVICES += xunlong_orangepi-5
  
-@@ -651,6 +671,7 @@
+@@ -656,6 +676,7 @@
    DEVICE_VENDOR := Xunlong
    DEVICE_MODEL := Orange Pi 5 Plus
-   DEVICE_PACKAGES += kmod-r8125
+   DEVICE_PACKAGES := kmod-r8125
 +  DEVICE_ROOTFS_PACKAGES += $(ROCKCHIP_HDMI_I2S_TDM_PACKAGES) kmod-drm-panthor kmod-video-rockchip-vdec kmod-drm-rocket
  endef
  TARGET_DEVICES += xunlong_orangepi-5-plus
