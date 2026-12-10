@@ -5,7 +5,7 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
 
 --- a/include/image.mk
 +++ b/include/image.mk
-@@ -444,6 +444,7 @@
+@@ -452,6 +452,7 @@
    DEVICE_ALT5_MODEL :=
    DEVICE_ALT5_VARIANT :=
    DEVICE_PACKAGES :=
@@ -13,7 +13,7 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
    FEED_DEVICE_PACKAGES :=
    DEVICE_DESCRIPTION = Build firmware images for $$(DEVICE_TITLE)
  endef
-@@ -602,11 +603,12 @@
+@@ -610,11 +611,12 @@
        _PROFILE_SET :=
      endif
    endif
@@ -28,7 +28,7 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
      ROOTFS_ID/$(1) := $$(if $$(_PROFILE_SET),$$(call mkfs_packages_id,$$(_PACKAGES)))
      PACKAGES_$$(ROOTFS_ID/$(1)) := $$(_PACKAGES)
    endif
-@@ -766,10 +768,10 @@
+@@ -774,10 +776,10 @@
  	$(KDIR)/root.$(1)$$(strip \
  		$$(if $$(FS_OPTIONS/$(1)),+fs=$$(call param_mangle,$$(FS_OPTIONS/$(1)))) \
  	)$$(strip \
@@ -144,7 +144,7 @@ multimedia packages and select the vendor Wi-Fi driver for NanoPi R76S.
 @@ -304,6 +316,9 @@
    KERNEL_DEPENDS += $$(KDIR)/image-rk3576-nanopi-r76s.dtb
    BOOT_SCRIPT := nanopi-r76s
-   IMAGE/sysupgrade.img.gz = boot-nanopi-r76s | boot-script $$(BOOT_SCRIPT) | $$(BOOT_FLOW) | gzip | append-metadata
+   IMAGE/sysupgrade.img.gz = boot-nanopi-r76s | boot-script $$(BOOT_SCRIPT) | $$(BOOT_FLOW) | libdeflate-gzip | append-metadata
 +  DEVICE_ROOTFS_PACKAGES := kmod-r8125 kmod-rtl8822cs -kmod-r8169 -kmod-rtw88-8822cs \
 +	kmod-hci-uart rtl8822cs-firmware $(ROCKCHIP_HDMI_PACKAGES) kmod-sound-soc-rockchip-sai \
 +	kmod-drm-panfrost kmod-video-rockchip-vdec kmod-drm-rocket kmod-tcp-brutal
