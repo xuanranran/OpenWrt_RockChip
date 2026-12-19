@@ -138,7 +138,7 @@ jobs:
         cp ../configs/apk/openwrt-repositories-snapshots.conf files/etc/apk/repositories
         cp ../configs/apk/openwrt-repositories-snapshots.conf files/etc/apk/repositories.d/distfeeds.list
         make package/install -j$(nproc) || make package/install -j1 V=s
-        make target/install -j$(nproc) || make target/install -j1 V=s
+        make target/install -j3 || make target/install -j1 V=s
         pushd bin/targets/rockchip/armv8
         rm -rf *ext4* *.manifest packages *.json *.buildinfo
         popd
