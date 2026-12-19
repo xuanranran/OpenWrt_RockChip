@@ -28,6 +28,10 @@ jobs:
       GENERATE_STATUS: ${{ steps.generate.outputs.GENERATE_STATUS }}
 
     steps:
+    - name: Record build date
+      id: build_date
+      run: date '+release_tag=%Y.%m.%d-immortalwrt%nrelease_date=%Y年%m月%d日' >> "$GITHUB_OUTPUT"
+
     - name: Checkout
       uses: actions/checkout@main
 
@@ -149,8 +153,6 @@ jobs:
       id: tag
       if: env.UPLOAD_RELEASE == 'true' && steps.generate.outputs.GENERATE_STATUS == 'success'
       run: |
-          echo "release_tag=$(date +"%Y.%m.%d")-immortalwrt" >> $GITHUB_OUTPUT
-          echo "release_date=$(date "+%Y年%m月%d日")" >> $GITHUB_OUTPUT
           KERNEL_VERSION=$(cat $OPENWRTROOT/build_dir/target-*/linux-*/linux-*/include/config/kernel.release)
           echo "release_kernel=$KERNEL_VERSION" >> $GITHUB_OUTPUT
           : > release.txt
@@ -166,8 +168,8 @@ jobs:
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
-          name: ${{ steps.tag.outputs.release_date }} immortalwrt
-          tag_name: ${{ steps.tag.outputs.release_tag }}
+          name: ${{ steps.build_date.outputs.release_date }} immortalwrt
+          tag_name: ${{ steps.build_date.outputs.release_tag }}
           body_path: release.txt
           files: ${{ env.FIRMWARE }}/*
 
